@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sprint 6 — Wout Maat</title>
-  <meta name="description" content="Deze sprint volgt nog." />
+  <title>Sprint 6: de input verwerken, ook zonder opdrachtgever — Wout Maat</title>
+  <meta name="description" content="De communicatie met de opdrachtgever liep vast. Deze sprint maakte ik af wat al bleef liggen: de urenregistratie onthoudt je project en importeert uren uit Excel en CSV." />
   <link rel="stylesheet" href="../../style.css" />
 </head>
 <body>
@@ -22,47 +22,129 @@
       <div class="section__inner reveal">
         <div class="project-hero__meta">
           <span class="project-card__week">Week 11–12</span>
-          <span class="project-card__tag">Binnenkort</span>
+          <span class="project-card__tag">Zelfsturend werken</span>
         </div>
         <div class="project-hero">
-          <h1>Sprint 6</h1>
-          <p class="project-hero__lede">Deze sprint volgt nog.</p>
+          <h1>Sprint 6: de input verwerken, ook zonder opdrachtgever</h1>
+          <p class="project-hero__lede">De communicatie met ICT Campus Foodvalley liep vast. Daardoor had ik deze sprint minder tijd om te bouwen dan gepland. Ik heb afgemaakt wat al bleef liggen en gebouwd wat de medewerkers me hadden gevraagd.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ FOTO'S ============
-         Zet foto's in deze map met de naam photo-1.jpg, photo-2.jpg, photo-3.jpg, photo-4.jpg.
-         Ontbrekende foto's verdwijnen vanzelf — je hoeft niets aan te passen in de code. -->
+    <!-- ============ IN HET KORT ============ -->
     <section class="section">
       <div class="section__inner reveal">
-        <p class="section__label">Foto's</p>
-        <div class="gallery">
-          <div class="gallery__item"><img src="photo-1.jpg" alt="" onerror="this.parentElement.hidden=true;" /></div>
-          <div class="gallery__item"><img src="photo-2.jpg" alt="" onerror="this.parentElement.hidden=true;" /></div>
-          <div class="gallery__item"><img src="photo-3.jpg" alt="" onerror="this.parentElement.hidden=true;" /></div>
-          <div class="gallery__item"><img src="photo-4.jpg" alt="" onerror="this.parentElement.hidden=true;" /></div>
-        </div>
+        <p class="section__label">In het kort</p>
+        <h2 class="section__title">Minder tijd, dus een bewuste keuze wat ik oppak</h2>
+        <p class="section__text">
+          Halverwege deze sprint stopte het contact met de opdrachtgever weer, en dit keer kwam het niet
+          terug. Ik heb de samenwerking daarom bewust beëindigd. Dat kostte tijd, en ik kon daardoor
+          minder doen dan ik had gepland. Wat ik niet wilde, was de input weggooien die ik al had
+          gekregen: die is gebaseerd op hoe de medewerkers echt werken.
+        </p>
+        <p class="section__text">
+          Daarom heb ik werk uit sprint 5 meegenomen naar deze sprint. Het <em>importeren van uren</em>
+          stond daar nog als &lsquo;te bouwen&rsquo;, en dat is nu af. Daarnaast heb ik gebouwd wat
+          medewerkers vroegen: dat de app onthoudt waar je mee werkt.
+        </p>
       </div>
     </section>
 
-    <!-- ============ UITLEG ============ -->
+    <!-- ============ WAT IK BOUWDE ============ -->
     <section class="section section--alt">
       <div class="section__inner reveal">
-        <p class="section__label">Wat ik heb gedaan</p>
-        <h2 class="section__title">Aanpak</h2>
+        <p class="section__label">Wat ik bouwde</p>
+        <h2 class="section__title">De app onthoudt je project en leest je bestand, wat voor bestand het ook is</h2>
+
+        <h3 class="section__subtitle">1. Een standaardproject</h3>
         <p class="section__text">
-          Tekst volgt na afloop van de sprint.
+          Medewerkers werken meestal aan één project en willen dat niet elke keer opnieuw kiezen.
+          In het urenformulier kun je nu &lsquo;Begin hier voortaan mee&rsquo; aanvinken. Dat project
+          staat dan altijd klaar. Zonder standaard begint het formulier bij het project waar je het
+          laatst uren voor hebt opgeslagen. Eerst keek dat naar de <em>datum</em> van de regel, waardoor
+          het invullen van uren van vorige week je startproject veranderde. Nu kijkt het naar het
+          moment van opslaan, en uren uit een meeting tellen niet mee omdat je die niet zelf kiest.
+        </p>
+
+        <h3 class="section__subtitle">2. Uren importeren</h3>
+        <p class="section__text">
+          Wie zijn uren al in Excel bijhoudt, hoeft ze niet over te typen. Het probleem dat ik wilde
+          voorkomen: een foutmelding omdat een bestand er &lsquo;net anders&rsquo; uitziet. Daarom raadt
+          de app zelf zoveel mogelijk, en laat hij de rest aan de gebruiker:
+        </p>
+        <ul class="section__text">
+          <li><strong>Bronnen.</strong> Een Excel-bestand (.xlsx), een CSV met puntkomma, komma of tab, in een andere tekencodering, of cellen die je uit Excel plakt.</li>
+          <li><strong>Kolommen.</strong> Herkend aan de kopjes of anders aan de inhoud, en altijd zelf aan te passen. Titelregels boven de gegevens worden overgeslagen.</li>
+          <li><strong>Datums en uren.</strong> 12-10-2026, 12/10/26, &lsquo;12 okt 2026&rsquo; of een Excel-datum; 4,5, 1:30, 1u30 of &lsquo;2 uur&rsquo;.</li>
+          <li><strong>Projecten.</strong> Herkend op naam, ook &lsquo;WP7&rsquo; voor &lsquo;Werkpakket 7&rsquo;. Een naam die niet te raden is, koppelt de gebruiker zelf.</li>
+          <li><strong>Controle vooraf.</strong> Elke regel krijgt een uitleg. Foute regels worden overgeslagen, de rest wordt wel geïmporteerd. Regels die al in je uren staan, worden niet nog eens toegevoegd, dus dezelfde import twee keer doen verdubbelt niets.</li>
+        </ul>
+        <p class="section__text">
+          Het tarief kun je bij het importeren niet kiezen. Net als bij handmatig uren schrijven legt de
+          database het vast op basis van je rol in het project.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ CONTROLEREN WAT AI SCHRIJFT ============ -->
+    <section class="section">
+      <div class="section__inner reveal">
+        <p class="section__label">Controleren wat AI schrijft</p>
+        <h2 class="section__title">Twee rode tests: eerst kijken wie er fout zat</h2>
+        <p class="section__text">
+          Claude schreef ook de tests voor de nieuwe onderdelen. Bij de eerste keer draaien faalden er
+          twee. In plaats van de code aan te passen, heb ik eerst nagekeken wat er klopte. De test ging
+          ervan uit dat de testgebruiker geen lid was van een bepaald project, maar die bleek er wel in
+          te zitten. De app deed dus wat hij moest doen; de aanname in de test was fout. Ik heb de test
+          aangepast, niet de app, en daarna draaiden alle controles groen: 59 in de app en 47 voor de
+          koppeling met de database.
+        </p>
+        <p class="section__text">
+          Een tweede controle: het lezen van Excel-bestanden heb ik getest met een bestand dat ik zelf
+          heb gemaakt. Dat bewijst dat de lezer werkt, maar niet dat hij elk Excel-bestand aankan. Dat
+          schrijf ik daarom ook zo op.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ BESLISSING RESEND ============ -->
+    <section class="section section--alt">
+      <div class="section__inner reveal">
+        <p class="section__label">Een beslissing</p>
+        <h2 class="section__title">Resend nu niet koppelen</h2>
+        <p class="section__text">
+          Ik wilde ook de e-mail voor uitnodigingen en wachtwoorden laten lopen via Resend, in de gratis
+          versie. Na uitzoeken bleek dat dat zonder eigen, geverifieerd domein alleen naar mezelf kan
+          mailen en niet naar anderen. Zonder opdrachtgever heb ik zo&rsquo;n domein niet, en
+          koppelen zonder dat het iets oplevert, kost tijd die ik niet had. Ik heb het uitgesteld en de
+          stappen en de beperking vastgelegd in de handleiding, zodat het later snel kan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ EERLIJK ============ -->
+    <section class="section">
+      <div class="section__inner reveal">
+        <p class="section__label">Eerlijk over de stand van zaken</p>
+        <h2 class="section__title">Wat bewezen is en wat nog niet</h2>
+        <p class="section__text">
+          <strong>Bewezen:</strong> het standaardproject en het importeren werken in de demo-modus, met
+          eigen tests en met een zelfgemaakt Excel-bestand.
+        </p>
+        <p class="section__text">
+          <strong>Nog niet bewezen:</strong> de aanpassing in de database voor het standaardproject is
+          geschreven maar niet uitgevoerd. De app draait nog in demo-modus, en inloggen, mails en de
+          aansluiting op de echte database zijn nog niet getest. Het importeren kan nog geen weekstaten
+          met de dagen als kolommen, geen oude .xls-bestanden en geen uren voor een ander dan jezelf.
+          De export in het format van de regeling, bewijsstukken en een dashboard zijn niet gebouwd.
         </p>
       </div>
     </section>
 
     <!-- ============ LEERUITKOMSTEN ============
-         Zet lu-pill--done op elke LU die je deze sprint hebt aangetoond. Laat 'm weg (of laat de
-         class leeg) voor een leeruitkomst die deze sprint niet aan bod kwam.
-         Heeft een docent een LU goedgekeurd? Zet er dan ook lu-pill--approved bij (naast
-         lu-pill--done) — dat toont automatisch een groen vinkje op die pil. -->
-    <section class="section">
+         lu-pill--done = aangetoond; lu-pill--approved erbij zodra een docent het heeft goedgekeurd.
+         Deze sprint: LU2 en LU5 aangetoond. -->
+    <section class="section section--alt">
       <div class="section__inner reveal">
         <p class="section__label">Leeruitkomsten</p>
         <h2 class="section__title">Wat deze sprint aantoont</h2>
@@ -70,38 +152,37 @@
           <div class="lu-pill">
             <span class="lu-pill__mark">1</span>
             <span><span class="lu-pill__code">LU1 — AI Impact</span><span class="lu-pill__label">AI-impact op de beroepspraktijk analyseren</span></span>
-            <span class="lu-pill__approved" title="Goedgekeurd door docent" aria-label="Goedgekeurd door docent">
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
           </div>
-          <div class="lu-pill">
+          <div class="lu-pill lu-pill--done">
             <span class="lu-pill__mark">2</span>
             <span><span class="lu-pill__code">LU2 — AI Praktijkoplossing</span><span class="lu-pill__label">Praktijkgerichte AI-oplossing ontwerpen &amp; realiseren</span></span>
-            <span class="lu-pill__approved" title="Goedgekeurd door docent" aria-label="Goedgekeurd door docent">
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
           </div>
           <div class="lu-pill">
             <span class="lu-pill__mark">3</span>
             <span><span class="lu-pill__code">LU3 — AI Ethiek</span><span class="lu-pill__label">Ethiek en verantwoord AI-gebruik beoordelen</span></span>
-            <span class="lu-pill__approved" title="Goedgekeurd door docent" aria-label="Goedgekeurd door docent">
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
           </div>
           <div class="lu-pill">
             <span class="lu-pill__mark">4</span>
             <span><span class="lu-pill__code">LU4 — AI Tools</span><span class="lu-pill__label">AI-tools en technieken gebruiken</span></span>
-            <span class="lu-pill__approved" title="Goedgekeurd door docent" aria-label="Goedgekeurd door docent">
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
           </div>
-          <div class="lu-pill">
+          <div class="lu-pill lu-pill--done">
             <span class="lu-pill__mark">5</span>
             <span><span class="lu-pill__code">LU5 — Zelfsturend werken</span><span class="lu-pill__label">Zelfstandig en zelfsturend werken</span></span>
-            <span class="lu-pill__approved" title="Goedgekeurd door docent" aria-label="Goedgekeurd door docent">
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
           </div>
+        </div>
+        <div class="lu-explain">
+          <p>
+            <strong>LU2 · Praktijkoplossing.</strong> Ik heb de urenregistratie uitgebreid met wat
+            medewerkers vroegen: een standaardproject en het importeren van uren uit Excel en CSV, met een
+            controle vooraf zodat een afwijkend bestand niet tot een foutmelding leidt.
+          </p>
+          <p>
+            <strong>LU5 · Zelfsturend werken.</strong> Toen de communicatie stuk liep, heb ik de
+            samenwerking zelf beëindigd in plaats van te blijven wachten. Ik heb gekozen wat ik met de
+            beperkte tijd afmaakte: werk uit de vorige sprint dat nog openstond en de input die ik al
+            had. Ik heb ook zelf besloten wat ik uitstelde (Resend) en dat onderbouwd. Wat niet af of niet
+            bewezen is, heb ik eerlijk opgeschreven.
+          </p>
         </div>
       </div>
     </section>
