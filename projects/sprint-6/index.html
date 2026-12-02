@@ -26,7 +26,7 @@
         </div>
         <div class="project-hero">
           <h1>Sprint 6: de input verwerken, ook zonder opdrachtgever</h1>
-          <p class="project-hero__lede">De communicatie met ICT Campus Foodvalley liep vast. Daardoor had ik deze sprint minder tijd om te bouwen dan gepland. Ik heb afgemaakt wat al bleef liggen en gebouwd wat de medewerkers me hadden gevraagd.</p>
+          <p class="project-hero__lede">De communicatie met ICT Campus Foodvalley liep vast. Daardoor had ik deze sprint minder tijd om te bouwen dan gepland. Ik heb het importeren van uren gefixt en een idee van mijn docent uitgewerkt.</p>
         </div>
       </div>
     </section>
@@ -40,12 +40,12 @@
           Halverwege deze sprint stopte het contact met de opdrachtgever weer, en dit keer kwam het niet
           terug. Ik heb de samenwerking daarom bewust beëindigd. Dat kostte tijd, en ik kon daardoor
           minder doen dan ik had gepland. Wat ik niet wilde, was de input weggooien die ik al had
-          gekregen: die is gebaseerd op hoe de medewerkers echt werken.
+          gekregen: die is gebaseerd op hoe de organisatie echt werkt.
         </p>
         <p class="section__text">
           Daarom heb ik werk uit sprint 5 meegenomen naar deze sprint. Het <em>importeren van uren</em>
-          stond daar nog als &lsquo;te bouwen&rsquo;, en dat is nu af. Daarnaast heb ik gebouwd wat
-          medewerkers vroegen: dat de app onthoudt waar je mee werkt.
+          stond daar nog als &lsquo;te bouwen&rsquo;, en dat heb ik nu gefixt. Daarnaast onthoudt de app
+          nu met welk project je bezig bent. Dat idee kwam van mijn docent.
         </p>
       </div>
     </section>
@@ -58,12 +58,10 @@
 
         <h3 class="section__subtitle">1. Een standaardproject</h3>
         <p class="section__text">
-          Medewerkers werken meestal aan één project en willen dat niet elke keer opnieuw kiezen.
-          In het urenformulier kun je nu &lsquo;Begin hier voortaan mee&rsquo; aanvinken. Dat project
-          staat dan altijd klaar. Zonder standaard begint het formulier bij het project waar je het
-          laatst uren voor hebt opgeslagen. Eerst keek dat naar de <em>datum</em> van de regel, waardoor
-          het invullen van uren van vorige week je startproject veranderde. Nu kijkt het naar het
-          moment van opslaan, en uren uit een meeting tellen niet mee omdat je die niet zelf kiest.
+          Mijn docent kwam met het idee dat de app je laatste project onthoudt, zodat je niet elke keer
+          opnieuw hoeft te kiezen. Het formulier begint nu bij het project waar je het laatst uren voor
+          hebt opgeslagen. Wil je altijd met hetzelfde project beginnen, dan vink je
+          &lsquo;Begin hier voortaan mee&rsquo; aan.
         </p>
 
         <h3 class="section__subtitle">2. Uren importeren</h3>
@@ -86,23 +84,17 @@
       </div>
     </section>
 
-    <!-- ============ CONTROLEREN WAT AI SCHRIJFT ============ -->
+    <!-- ============ EERDER WERK ============ -->
     <section class="section">
       <div class="section__inner reveal">
-        <p class="section__label">Controleren wat AI schrijft</p>
-        <h2 class="section__title">Twee rode tests: eerst kijken wie er fout zat</h2>
+        <p class="section__label">Uit eerdere sprints</p>
+        <h2 class="section__title">Waar ik op voortbouwde: de uitnodiging voor meetings</h2>
         <p class="section__text">
-          Claude schreef ook de tests voor de nieuwe onderdelen. Bij de eerste keer draaien faalden er
-          twee. In plaats van de code aan te passen, heb ik eerst nagekeken wat er klopte. De test ging
-          ervan uit dat de testgebruiker geen lid was van een bepaald project, maar die bleek er wel in
-          te zitten. De app deed dus wat hij moest doen; de aanname in de test was fout. Ik heb de test
-          aangepast, niet de app, en daarna draaiden alle controles groen: 59 in de app en 47 voor de
-          koppeling met de database.
-        </p>
-        <p class="section__text">
-          Een tweede controle: het lezen van Excel-bestanden heb ik getest met een bestand dat ik zelf
-          heb gemaakt. Dat bewijst dat de lezer werkt, maar niet dat hij elk Excel-bestand aankan. Dat
-          schrijf ik daarom ook zo op.
+          Dit is niet nieuw in deze sprint, maar het hoort bij het geheel. Wie een meeting aanmaakt,
+          kiest het project, de tijd en de deelnemers. De deelnemers krijgen in de app de vraag
+          &lsquo;Was je erbij?&rsquo;. Wie bevestigt, krijgt automatisch de uren geschreven, en van de
+          meeting kan een PDF worden gemaakt als bewijs. De basis maakte ik eerder in de minor, in
+          sprint 5 kwamen de werkpakketten erbij. Er wordt nog geen e-mail verstuurd.
         </p>
       </div>
     </section>
@@ -113,23 +105,35 @@
         <p class="section__label">Een beslissing</p>
         <h2 class="section__title">Resend nu niet koppelen</h2>
         <p class="section__text">
-          Ik wilde ook de e-mail voor uitnodigingen en wachtwoorden laten lopen via Resend, in de gratis
-          versie. Na uitzoeken bleek dat dat zonder eigen, geverifieerd domein alleen naar mezelf kan
-          mailen en niet naar anderen. Zonder opdrachtgever heb ik zo&rsquo;n domein niet, en
-          koppelen zonder dat het iets oplevert, kost tijd die ik niet had. Ik heb het uitgesteld en de
-          stappen en de beperking vastgelegd in de handleiding, zodat het later snel kan.
+          Ik heb gekeken of ik de e-mail voor uitnodigingen en wachtwoorden via Resend kon laten lopen.
+          Daar heb je een eigen domeinnaam voor nodig: zonder domein kun je alleen jezelf mailen. Zonder
+          opdrachtgever heb ik zo&rsquo;n domein niet, dus ik heb het uitgesteld.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ VOORUITBLIK ============ -->
+    <section class="section">
+      <div class="section__inner reveal">
+        <p class="section__label">Vooruitblik</p>
+        <h2 class="section__title">Mijn volgende onderzoek voorbereid</h2>
+        <p class="section__text">
+          Ik heb besloten me deze sprint op zelfsturend werken te richten en het onderzoek naar de impact
+          van AI naar de volgende sprint te schuiven. Daarvoor heb ik al invalshoeken verkend: het
+          restaurant waar ik werk, waar mensen juist komen voor ontspanning en gezelligheid, en de vraag
+          waar mensen behoefte aan houden als alles slimmer wordt.
         </p>
       </div>
     </section>
 
     <!-- ============ EERLIJK ============ -->
-    <section class="section">
+    <section class="section section--alt">
       <div class="section__inner reveal">
         <p class="section__label">Eerlijk over de stand van zaken</p>
         <h2 class="section__title">Wat bewezen is en wat nog niet</h2>
         <p class="section__text">
-          <strong>Bewezen:</strong> het standaardproject en het importeren werken in de demo-modus, met
-          eigen tests en met een zelfgemaakt Excel-bestand.
+          <strong>Bewezen:</strong> het standaardproject en het importeren werken in de demo-modus. De
+          tests en het Excel-testbestand heeft Claude Code zelfstandig gemaakt en gedraaid.
         </p>
         <p class="section__text">
           <strong>Nog niet bewezen:</strong> de aanpassing in de database voor het standaardproject is
@@ -144,7 +148,7 @@
     <!-- ============ LEERUITKOMSTEN ============
          lu-pill--done = aangetoond; lu-pill--approved erbij zodra een docent het heeft goedgekeurd.
          Deze sprint: LU2 en LU5 aangetoond. -->
-    <section class="section section--alt">
+    <section class="section">
       <div class="section__inner reveal">
         <p class="section__label">Leeruitkomsten</p>
         <h2 class="section__title">Wat deze sprint aantoont</h2>
@@ -172,9 +176,9 @@
         </div>
         <div class="lu-explain">
           <p>
-            <strong>LU2 · Praktijkoplossing.</strong> Ik heb de urenregistratie uitgebreid met wat
-            medewerkers vroegen: een standaardproject en het importeren van uren uit Excel en CSV, met een
-            controle vooraf zodat een afwijkend bestand niet tot een foutmelding leidt.
+            <strong>LU2 · Praktijkoplossing.</strong> Ik heb het importeren van uren uit Excel en CSV
+            gefixt, met een controle vooraf zodat een afwijkend bestand niet tot een foutmelding leidt.
+            Daarnaast heb ik het idee van mijn docent uitgewerkt: de app onthoudt je project.
           </p>
           <p>
             <strong>LU5 · Zelfsturend werken.</strong> Toen de communicatie stuk liep, heb ik de
